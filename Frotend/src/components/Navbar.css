@@ -1,0 +1,206 @@
+/* ===== NAVBAR STYLES - COMPLETE FIX ===== */
+:root {
+    /* Dark Theme Colors */
+    --primary: #3b82f6;
+    --primary-light: #60a5fa;
+    --primary-dark: #2563eb;
+    --bg-dark: #0f172a;
+    --bg-surface: #1e293b;
+    --text-white: #ffffff;
+    --text-light: #f1f5f9;
+    --text-gray: #cbd5e1;
+    --text-muted: #94a3b8;
+    --danger: #ef4444;
+    --danger-light: #f87171;
+    --danger-bg: rgba(239, 68, 68, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== NAVBAR CONTAINER ===== */
+.navbar {
+    background: var(--bg-dark);
+    border-bottom: 3px solid var(--primary);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    margin: 0 0 0 0;
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    margin-left: 0;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100px;
+    background-color: #0f172a;
+    
+}
+
+/* ===== LOGO ===== */
+.nav-logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    white-space: nowrap;
+    letter-spacing: -0.02em;
+}
+
+/* ===== NAVIGATION MENU ===== */
+.nav-menu {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+}
+
+/* ===== NAVIGATION ITEMS ===== */
+.nav-item {
+    position: relative;
+}
+
+/* ===== NAVIGATION LINKS ===== */
+.nav-link {
+    color: var(--text-gray);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    line-height: 1.5;
+    height: 40px;
+}
+
+.nav-link:hover {
+    color: var(--text-white);
+    background: rgba(59, 130, 246, 0.2);
+    transform: translateY(-2px);
+}
+
+/* Active link indicator - using pathname */
+.nav-link[aria-current="page"] {
+    color: var(--text-white);
+    background: rgba(59, 130, 246, 0.25);
+    font-weight: 600;
+    border-bottom: 2px solid var(--primary);
+    border-radius: 8px 8px 8px 8px;
+}
+
+/* ===== LOGOUT BUTTON ===== */
+.logout-btn {
+    color: var(--danger-light);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    background: var(--danger-bg);
+    margin-left: 0.5rem;
+    font-weight: 600;
+    padding: 0.5rem 1.2rem;
+}
+
+.logout-btn:hover {
+    background: var(--danger);
+    color: var(--text-white);
+    border-color: var(--danger);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 1024px) {
+    .nav-container {
+        padding: 0 1.5rem;
+    }
+    
+    .nav-logo {
+        font-size: 1.4rem;
+    }
+    
+    .nav-link {
+        padding: 0.5rem 1rem;
+        font-size: 0.95rem;
+        height: 38px;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        height: auto;
+    }
+    
+    .nav-container {
+        flex-direction: column;
+        height: auto;
+        padding: 1rem 1.5rem;
+        gap: 1rem;
+    }
+    
+    .nav-logo {
+        font-size: 1.4rem;
+        margin-bottom: 0.25rem;
+    }
+    
+    .nav-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem;
+        width: 100%;
+    }
+    
+    .nav-item {
+        display: inline-block;
+    }
+    
+    .nav-link {
+        padding: 0.5rem 1rem;
+        font-size: 0.95rem;
+        height: 38px;
+    }
+    
+    .logout-btn {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-container {
+        padding: 0.75rem 1rem;
+    }
+    
+    .nav-logo {
+        font-size: 1.3rem;
+    }
+    
+    .nav-menu {
+        gap: 0.5rem;
+    }
+    
+    .nav-link {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.85rem;
+        height: 34px;
+    }
+}

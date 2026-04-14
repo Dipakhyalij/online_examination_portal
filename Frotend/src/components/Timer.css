@@ -1,0 +1,457 @@
+/* ===== TIMER COMPONENT STYLES ===== */
+:root {
+    /* Color Palette */
+    --primary: #0d6efd;
+    --primary-gradient: linear-gradient(135deg, #0d6efd, #00d4ff);
+    --dark-bg: #0f172a;
+    --dark-surface: #1e293b;
+    --light-text: #f8fafc;
+    --medium-text: #94a3b8;
+    --success: #10b981;
+    --success-gradient: linear-gradient(135deg, #10b981, #34d399);
+    --warning: #f59e0b;
+    --warning-gradient: linear-gradient(135deg, #f59e0b, #fbbf24);
+    --danger: #ef4444;
+    --danger-gradient: linear-gradient(135deg, #ef4444, #f87171);
+    
+    /* Borders & Shadows */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-full: 9999px;
+    
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.15);
+    --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.2);
+    
+    /* Transitions */
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== MAIN TIMER CONTAINER ===== */
+.timer-container {
+    background: var(--dark-surface);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    border: 1px solid rgba(13, 110, 253, 0.2);
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+    max-width: 400px;
+    width: 100%;
+}
+
+.timer-container:hover {
+    border-color: rgba(13, 110, 253, 0.4);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+/* ===== TIMER HEADER ===== */
+.timer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.timer-title {
+    color: var(--medium-text);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.timer-title i {
+    color: var(--primary);
+    font-size: 1.1rem;
+}
+
+.timer-badge {
+    background: rgba(13, 110, 253, 0.2);
+    color: var(--primary);
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: 1px solid rgba(13, 110, 253, 0.3);
+}
+
+/* ===== TIMER DISPLAY ===== */
+.timer-display {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.timer-value {
+    font-size: 4rem;
+    font-weight: 800;
+    font-family: 'Courier New', monospace;
+    line-height: 1;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 20px rgba(13, 110, 253, 0.3);
+    letter-spacing: 5px;
+}
+
+.timer-label {
+    color: var(--medium-text);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 0.5rem;
+}
+
+/* ===== TIMER PROGRESS BAR ===== */
+.timer-progress-container {
+    margin-bottom: 1.5rem;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: var(--radius-full);
+    transition: width 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-fill.green {
+    background: var(--success-gradient);
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}
+
+.progress-fill.orange {
+    background: var(--warning-gradient);
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
+}
+
+.progress-fill.red {
+    background: var(--danger-gradient);
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+}
+
+.progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent
+    );
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.progress-text {
+    display: flex;
+    justify-content: space-between;
+    color: var(--medium-text);
+    font-size: 0.85rem;
+}
+
+.progress-percentage {
+    font-weight: 600;
+    color: var(--light-text);
+}
+
+/* ===== TIMER WARNING ===== */
+.timer-warning {
+    background: rgba(245, 158, 11, 0.1);
+    border-left: 4px solid var(--warning);
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        background: rgba(245, 158, 11, 0.1);
+    }
+    50% {
+        background: rgba(245, 158, 11, 0.2);
+    }
+}
+
+.warning-icon {
+    font-size: 1.5rem;
+    color: var(--warning);
+    animation: shake 0.5s ease infinite;
+}
+
+@keyframes shake {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(10deg); }
+    75% { transform: rotate(-10deg); }
+}
+
+.warning-text {
+    color: #fef3c7;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.warning-text strong {
+    color: var(--warning);
+}
+
+/* ===== TIMER DANGER (CRITICAL) ===== */
+.timer-danger {
+    background: rgba(239, 68, 68, 0.1);
+    border-left: 4px solid var(--danger);
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    animation: dangerPulse 1s infinite;
+}
+
+@keyframes dangerPulse {
+    0%, 100% {
+        background: rgba(239, 68, 68, 0.1);
+    }
+    50% {
+        background: rgba(239, 68, 68, 0.2);
+    }
+}
+
+.danger-icon {
+    font-size: 1.5rem;
+    color: var(--danger);
+    animation: shake 0.3s ease infinite;
+}
+
+.danger-text {
+    color: #fee2e2;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.danger-text strong {
+    color: var(--danger);
+}
+
+/* ===== TIMER CONTROLS ===== */
+.timer-controls {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    justify-content: center;
+}
+
+.timer-btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 2px solid transparent;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--light-text);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.timer-btn:hover {
+    background: rgba(13, 110, 253, 0.1);
+    transform: translateY(-2px);
+}
+
+.timer-btn.primary {
+    background: var(--primary-gradient);
+    color: white;
+    box-shadow: 0 4px 15px rgba(13, 110, 253, 0.3);
+}
+
+.timer-btn.primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px rgba(13, 110, 253, 0.5);
+}
+
+.timer-btn.danger {
+    background: var(--danger-gradient);
+    color: white;
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+}
+
+.timer-btn.danger:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px rgba(239, 68, 68, 0.5);
+}
+
+.timer-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* ===== TIMER SIZES ===== */
+.timer-sm .timer-value {
+    font-size: 2.5rem;
+}
+
+.timer-sm .timer-container {
+    padding: 1rem;
+}
+
+.timer-lg .timer-value {
+    font-size: 5rem;
+}
+
+.timer-lg .timer-container {
+    padding: 2rem;
+}
+
+/* ===== TIMER VARIANTS ===== */
+.timer-minimal {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+
+.timer-minimal .timer-value {
+    font-size: 2rem;
+}
+
+.timer-minimal .progress-bar {
+    height: 4px;
+}
+
+.timer-card {
+    background: linear-gradient(135deg, rgba(13, 110, 253, 0.1), rgba(0, 212, 255, 0.05));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(13, 110, 253, 0.2);
+}
+
+/* ===== CIRCULAR TIMER ===== */
+.timer-circular {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 1.5rem;
+}
+
+.circular-progress {
+    transform: rotate(-90deg);
+    width: 100%;
+    height: 100%;
+}
+
+.circular-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.1);
+    stroke-width: 8;
+}
+
+.circular-fill {
+    fill: none;
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: 440;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.3s ease;
+}
+
+.circular-fill.green {
+    stroke: var(--success);
+    filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.5));
+}
+
+.circular-fill.orange {
+    stroke: var(--warning);
+    filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.5));
+}
+
+.circular-fill.red {
+    stroke: var(--danger);
+    filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.5));
+}
+
+.circular-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.circular-value {
+    font-size: 2rem;
+    font-weight: 800;
+    font-family: monospace;
+    color: var(--light-text);
+    line-height: 1;
+}
+
+.circular-label {
+    font-size: 0.75rem;
+    color: var(--medium-text);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .timer-container {
+        padding: 1.2rem;
+    }
+    
+    .timer-value {
+        font-size: 3rem;
+    }
+    
+    .timer-controls {
+        flex-direction: column;
+    }
+    
+    .timer-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .timer-value {
+        font-size: 2.5rem;
+    }
+    
+    .timer-warning,
+    .timer-danger {
+        flex-direction: column;
+        text-align: center;
+    }
+}

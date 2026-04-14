@@ -1,0 +1,548 @@
+/* ===== EXAM LIST PAGE STYLES ===== */
+:root {
+    /* Color Palette */
+    --primary: #0d6efd;
+    --primary-gradient: linear-gradient(135deg, #0d6efd, #00d4ff);
+    --dark-bg: #0f172a;
+    --dark-surface: #1e293b;
+    --dark-surface-light: #334155;
+    --light-text: #f8fafc;
+    --medium-text: #94a3b8;
+    --success: #10b981;
+    --success-gradient: linear-gradient(135deg, #10b981, #34d399);
+    --warning: #f59e0b;
+    --warning-gradient: linear-gradient(135deg, #f59e0b, #fbbf24);
+    --danger: #ef4444;
+    --danger-gradient: linear-gradient(135deg, #ef4444, #f87171);
+    
+    /* Borders & Shadows */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-full: 9999px;
+    
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.15);
+    --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.2);
+    --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.25);
+    
+    /* Transitions */
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== MAIN CONTAINER ===== */
+.exam-list-container {
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 2rem;
+    animation: fadeIn 0.5s ease;
+    background-color: #0f172a;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== HEADER SECTION ===== */
+.exam-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.exam-list-header h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    padding-bottom: 0.5rem;
+}
+
+.exam-list-header h1::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 80px;
+    height: 4px;
+    background: var(--primary-gradient);
+    border-radius: var(--radius-full);
+}
+
+/* ===== FILTER SECTION ===== */
+.filter-section {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--dark-surface);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(13, 110, 253, 0.2);
+    box-shadow: var(--shadow-sm);
+}
+
+.filter-section label {
+    color: var(--medium-text);
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.filter-select {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-md);
+    color: var(--light-text);
+    padding: 0.5rem 2rem 0.5rem 1rem;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: var(--transition);
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.5rem center;
+    background-size: 1.2rem;
+}
+
+.filter-select:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(13, 110, 253, 0.3);
+}
+
+.filter-select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.2);
+}
+
+.filter-select option {
+    background: var(--dark-surface-light);
+    color: var(--light-text);
+}
+
+/* ===== EXAMS GRID ===== */
+.exams-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+/* ===== EXAM CARD ===== */
+.exam-card {
+    background: var(--dark-surface);
+    border-radius: var(--radius-xl);
+    padding: 1.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    animation: cardAppear 0.5s ease;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.exam-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--primary-gradient);
+    transform: scaleX(0);
+    transition: transform var(--transition);
+    transform-origin: left;
+}
+
+.exam-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-xl);
+    border-color: rgba(13, 110, 253, 0.3);
+}
+
+.exam-card:hover::before {
+    transform: scaleX(1);
+}
+
+/* ===== CARD HEADER ===== */
+.exam-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.exam-card-header h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--light-text);
+    line-height: 1.4;
+    flex: 1;
+    margin-right: 1rem;
+}
+
+/* ===== STATUS BADGES ===== */
+.status-badge {
+    padding: 0.4rem 1rem;
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.badge-success {
+    background: rgba(16, 185, 129, 0.2);
+    color: var(--success);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.badge-secondary {
+    background: rgba(148, 163, 184, 0.2);
+    color: var(--medium-text);
+    border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.badge-warning {
+    background: rgba(245, 158, 11, 0.2);
+    color: var(--warning);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.badge-primary {
+    background: rgba(13, 110, 253, 0.2);
+    color: var(--primary);
+    border: 1px solid rgba(13, 110, 253, 0.3);
+}
+
+/* ===== EXAM DESCRIPTION ===== */
+.exam-description {
+    color: var(--medium-text);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* ===== EXAM DETAILS ===== */
+.exam-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.detail-label {
+    color: var(--medium-text);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.detail-value {
+    color: var(--light-text);
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+/* ===== CARD FOOTER ===== */
+.exam-card-footer {
+    margin-top: auto;
+    padding-top: 1rem;
+    position: relative;  /* ← ADDED */
+    z-index: 1;          /* ← ADDED */
+}
+
+/* ===== BUTTON STYLES ===== */
+.btn-start,
+.btn-view,
+.btn-notify {
+    width: 100%;
+    padding: 0.875rem 1.5rem;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    text-align: center;
+    transition: var(--transition);
+    border: 2px solid transparent;
+    cursor: pointer;
+    display: inline-block;
+    position: relative;  /* ← ADDED */
+    z-index: 2;          /* ← ADDED */
+}
+
+.btn-start {
+    background: var(--primary-gradient);
+    color: white;
+    box-shadow: 0 4px 15px rgba(13, 110, 253, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-start::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn-start:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-start:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px rgba(13, 110, 253, 0.5);
+}
+
+.btn-view {
+    background: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+}
+
+.btn-view:hover {
+    background: rgba(13, 110, 253, 0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(13, 110, 253, 0.2);
+}
+
+.btn-notify {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--medium-text);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    cursor: not-allowed;
+}
+
+.btn-notify:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* ===== NO EXAMS MESSAGE ===== */
+.no-exams {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 4rem;
+    background: var(--dark-surface);
+    border-radius: var(--radius-xl);
+    color: var(--medium-text);
+    font-size: 1.2rem;
+    border: 2px dashed rgba(13, 110, 253, 0.3);
+}
+
+/* ===== LOADING & ERROR STATES ===== */
+.loading {
+    text-align: center;
+    padding: 4rem;
+    color: var(--medium-text);
+    font-size: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.loading::after {
+    content: '';
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(255, 255, 255, 0.1);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+.error-container {
+    text-align: center;
+    padding: 4rem;
+}
+
+.error {
+    color: var(--danger);
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.retry-btn {
+    padding: 0.75rem 2rem;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.retry-btn:hover {
+    background: var(--primary-gradient);
+    transform: translateY(-2px);
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+    .exam-list-container {
+        padding: 1rem;
+    }
+    
+    .exam-list-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .exam-list-header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .filter-section {
+        width: 100%;
+    }
+    
+    .filter-select {
+        flex: 1;
+    }
+    
+    .exams-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .exam-card {
+        padding: 1.5rem;
+    }
+    
+    .exam-card-header h3 {
+        font-size: 1.2rem;
+    }
+    
+    .exam-details {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .exam-list-header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .exam-card {
+        padding: 1.25rem;
+    }
+    
+    .exam-details {
+        grid-template-columns: 1fr;
+    }
+    
+    .detail-item {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .detail-label {
+        margin-bottom: 0;
+    }
+}
+
+/* ===== HOVER EFFECTS ===== */
+.exam-card {
+    position: relative;
+}
+
+.exam-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background: var(--primary-gradient);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity var(--transition);
+    pointer-events: none;  /* ← ADDED - prevents overlay from blocking clicks */
+}
+
+.exam-card:hover::after {
+    opacity: 1;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(13, 110, 253, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 0 10px rgba(13, 110, 253, 0);
+    }
+}
+
+.btn-start:focus {
+    animation: pulse 1s ease-out;
+}
+
+/* ===== DARK MODE ENHANCEMENTS ===== */
+@media (prefers-color-scheme: dark) {
+    .exam-card {
+        background: var(--dark-surface);
+    }
+    
+    .exam-details {
+        background: rgba(0, 0, 0, 0.3);
+    }
+}
